@@ -1,21 +1,30 @@
 # EZVIZ Camera Wall
 
-**A live camera dashboard for Home Assistant.** See all your cameras together, select one to listen, or expand a tile without starting a second player. Uses camera entities you already have; no EZVIZ login or separate streaming server required by the card.
+A Home Assistant dashboard card for live camera entities. See every view at once, select one to listen, or open it without starting a second player.
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=thanhduy1706&repository=ezviz-camera-wall&category=plugin)
 [![Release](https://img.shields.io/github/v/release/thanhduy1706/ezviz-camera-wall)](https://github.com/thanhduy1706/ezviz-camera-wall/releases/latest)
 
-| On the wall | In the viewer |
-| --- | --- |
-| Select one tile for audio; select again to mute. | Move between cameras without returning to the grid. |
-| On desktop, download a PNG directly from a tile. | On mobile, use the snapshot button in the viewer toolbar. |
-| Recover one stalled stream with **Retry**. | Zoom and pan, hide controls, or enter Picture-in-Picture when supported. |
+![Desktop camera wall with four illustrated feeds; Courtyard is selected and shows zoom controls.](docs/images/wall.png)
+
+*Desktop wall · The card is running in Chromium with four synthetic camera feeds. All scenes are illustrations, not footage.*
+
+[Installation](#install) · [Example YAML](#your-first-wall) · [Viewer controls](#viewer-controls) · [Playback & privacy](#playback--privacy)
 
 ## Install
 
-**HACS (custom repository).** Use **Open in HACS** above, or open HACS → ⋮ → **Custom repositories**, paste `https://github.com/thanhduy1706/ezviz-camera-wall`, and choose **Dashboard**. Download **EZVIZ Camera Wall**, then reload your browser. This is a dashboard card, not an integration under Devices & services. The link opens HACS; it does not install the card automatically.
+**Before you start:** check that your camera plays in Home Assistant’s built-in Picture entity card. Camera Wall uses that entity; it does not need a separate EZVIZ login.
 
-**Manual.** Download [`ezviz-camera-wall.js`](https://github.com/thanhduy1706/ezviz-camera-wall/releases/latest/download/ezviz-camera-wall.js) into `/config/www/`. Under **Settings → Dashboards → Resources** (advanced mode), add `/local/ezviz-camera-wall.js` as a **JavaScript module**. Use only one installation method.
+1. Open the **HACS** link above. To add it manually instead, go to HACS → ⋮ → **Custom repositories**, enter `https://github.com/thanhduy1706/ezviz-camera-wall` and choose **Dashboard**.
+2. Download **EZVIZ Camera Wall** in HACS and reload your browser.
+3. Add the card to your dashboard using the example below.
+
+<details>
+<summary>Install without HACS</summary>
+
+Download [`ezviz-camera-wall.js`](https://github.com/thanhduy1706/ezviz-camera-wall/releases/latest/download/ezviz-camera-wall.js) into `/config/www/`. Under **Settings → Dashboards → Resources** (advanced mode), add `/local/ezviz-camera-wall.js` as a **JavaScript module**. Reload your browser. Choose this method **instead of** HACS, not alongside it.
+
+</details>
 
 ## Your first wall
 
@@ -41,6 +50,19 @@ cards:
 | `auto_reload_seconds` | `ui` | Staggered player refresh; default `600`, set `0` to disable. A selected audible player is preserved. |
 | `accent` | Camera | Six-digit hex selection color. Unselected tiles stay neutral. |
 | `ptz_buttons` | Camera | Optional mapping of `up`, `down`, `left`, `right` to existing directional HA button entities. Omit for fixed cameras. |
+
+## Viewer controls
+
+![Expanded Courtyard tile in a landscape touch viewport, with previous, next, snapshot and close controls.](docs/images/viewer.png)
+
+*Expanded viewer · The same illustrated feed in a landscape touch viewport. The wall is dimmed and does not receive taps until you close the viewer.*
+
+| Action | Where to find it |
+| --- | --- |
+| Listen to one camera | Select its tile. Select it again to mute. |
+| Save a PNG | On desktop, use the camera icon on the tile. On touch screens, open the viewer and use the camera icon in its bottom toolbar. |
+| Inspect another view | Use the arrows in the viewer toolbar. Zoom and pan to inspect detail, or hide the controls for an unobstructed view. |
+| Recover a stalled feed | Choose **Retry** on that tile without refreshing the whole wall. |
 
 ## Playback & privacy
 
